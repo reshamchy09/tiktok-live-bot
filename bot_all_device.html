@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Devices</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: #fff;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Registered Devices</h1>
+<table>
+    <thead>
+    <tr>
+        <th>Device ID</th>
+        <th>Device Name</th>
+        <th>Device Model</th>
+        <th>Timestamp</th>
+    </tr>
+    </thead>
+    <tbody id="deviceTable">
+    <!-- Devices will be loaded here -->
+    </tbody>
+</table>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+    // Your Firebase configuration
+ const firebaseConfig = {
+  apiKey: "AIzaSyDnrD3HxyeLJBgjjKOIju4Ixy0J3ScRey0",
+  authDomain: "ceilingapp-c68ac.firebaseapp.com",
+  databaseURL: "https://ceilingapp-c68ac-default-rtdb.firebaseio.com",
+  projectId: "ceilingapp-c68ac",
+  storageBucket: "ceilingapp-c68ac.firebasestorage.app",
+  messagingSenderId: "110638031204",
+  appId: "1:110638031204:web:40545d22b369fc4333da71",
+  measurementId: "G-6TBQDQPNVG"
+};
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+
+    const deviceTable = document.getElementById("deviceTable");
+
+    // Fetch all devices
+    database.ref("Devices").on("value", function(snapshot) {
+        deviceTable.innerHTML = ""; // clear table first
+        snapshot.forEach(function(childSnapshot) {
+            const device = childSnapshot.val();
+            const timestamp = new Date(device.timestamp).toLocaleString();
+
+            const row = `<tr>
+                <td>${device.deviceId || ''}</td>
+                <td>${device.deviceName || ''}</td>
+                <td>${device.deviceModel || ''}</td>
+                <td>${timestamp}</td>
+            </tr>`;
+            deviceTable.innerHTML += row;
+        });
+    });
+</script>
+
+</body>
+</html>
